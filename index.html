@@ -17,6 +17,8 @@
   body { margin: 0; background: var(--bg); color: var(--fg);
     font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
   main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+  .photo { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; display: block; margin: 0 0 18px;
+    border: 3px solid var(--line); }
   h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 6px; letter-spacing: -0.01em; }
   .role { color: var(--accent); font-weight: 600; margin: 0 0 10px; }
   .meta { color: var(--muted); margin: 0 0 22px; }
@@ -33,7 +35,6 @@
   .case { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin: 0 0 14px; }
   .case h3 { margin: 0 0 6px; font-size: 1.05rem; }
   .case p { margin: 0; }
-  .num { font-weight: 700; }
   ul.skills { list-style: none; padding: 0; margin: 0; }
   ul.skills li { padding: 6px 0; border-bottom: 1px solid var(--line); }
   ul.skills b { display: inline-block; min-width: 110px; color: var(--muted); font-weight: 600; }
@@ -46,6 +47,7 @@
 </head>
 <body>
 <main>
+  <img class="photo" src="photo.jpg" alt="Andrey Baryshev" width="112" height="112">
   <h1>Andrey Baryshev</h1>
   <p class="role">Senior Software Engineer · AI agents, evaluations, Python</p>
   <p class="meta">Phuket, Thailand (UTC+7) · remote ·
@@ -69,29 +71,28 @@
   <h2>Selected work</h2>
   <div class="case">
     <h3>Reports the agent sends on its own</h3>
-    <p>A person approved every agent report, and errors still got through. I built a validator: code recomputes each
-      report's numbers from the warehouse, a small model answers a fixed checklist, and the verdict is computed in code.
-      It matched <span class="num">47 of 47</span> real cases, including reports a reviewer had approved with defects.
-      In its first week <span class="num">17 of 18</span> reports shipped with no human step.</p>
+    <p>A person approved every agent-written report, and errors still got through. I built a validator: code recomputes
+      each report's numbers from the warehouse, a small model answers a fixed checklist, and the verdict is computed in code.
+      It was proven on a golden set of real cases, including reports a reviewer had approved with defects, and then took
+      over the approval step from people.</p>
   </div>
   <div class="case">
     <h3>Rules in code when prompts fail</h3>
-    <p>A wrong-year bug came back after a prompt fix that passed <span class="num">5 of 5</span> test runs. A code guard,
-      which trusts only what the user wrote and what tools returned, caught it in <span class="num">3 of 3</span> runs of
-      the production question. I measure where the prompt fails, then enforce that rule in code.</p>
+    <p>A prompt fix passed every test run, and the bug still came back in production. I moved the rule into code: the guard
+      trusts only what the user wrote and what tools returned, and it caught the mistake in every run. I measure where the
+      prompt fails, then enforce that rule in code.</p>
   </div>
   <div class="case">
     <h3>From fragile to reliable</h3>
-    <p>Long agent runs had no limits. I added timeouts on every outside call, caps on shared resources and a kernel per
-      session. Failed user runs went from <span class="num">5.5%</span> at the worst point to <span class="num">0 of 258</span>,
-      and slow answers (p90) from <span class="num">258 s to 104 s</span>.</p>
+    <p>Long agent runs had no limits. I added timeouts on every outside call, caps on shared resources and an isolated
+      kernel per session. Failed user runs dropped to zero, and the slowest answers became much faster.</p>
   </div>
   <div class="case">
     <h3>Money that has to match</h3>
-    <p>I moved the seller analytics backend to Amazon's new Finances API by running it side by side with the old pipeline
-      and reconciling the money before cut-over. The reconciliation caught bugs that would have silently zeroed or dropped
-      real amounts. After the fixes, advertising and FBA fee totals matched to the cent. I also maintain the order-item linker that turns Amazon's
-      financial events into per-item revenue, fees, refunds, taxes and cost of goods.</p>
+    <p>I moved a seller analytics backend to a marketplace's new finance API by running both pipelines side by side and
+      reconciling the money before cut-over. The reconciliation caught bugs that would have silently zeroed or dropped real
+      amounts, and after the fixes the checked totals matched to the cent. I also maintain the linker that turns financial
+      events into per-order-item revenue, fees, refunds, taxes and cost of goods.</p>
   </div>
 
   <h2>Experience</h2>
