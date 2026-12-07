@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Andrey Baryshev · Senior Software Engineer (AI Agents)</title>
+<meta name="description" content="Senior software engineer who builds and runs production AI agents over business data. Python, PostgreSQL, React. Remote from Phuket, UTC+7.">
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1d2327; --muted: #5d6870; --line: #e3e7ea;
+    --accent: #0f7a6c; --card: #f6f8f9;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111518; --fg: #e6eaed; --muted: #9aa5ad; --line: #283036; --accent: #4cc2ae; --card: #182025; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica, Arial, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-size: 2.2rem; line-height: 1.15; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .role { color: var(--accent); font-weight: 600; margin: 0 0 10px; }
+  .meta { color: var(--muted); margin: 0 0 22px; }
+  .meta a, a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 36px; }
+  .btn { display: inline-block; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--accent);
+    font-weight: 600; font-size: 0.95rem; }
+  .btn.primary { background: var(--accent); color: var(--bg); }
+  .btn:hover { text-decoration: none; opacity: 0.9; }
+  h2 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent);
+    margin: 40px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+  p { margin: 0 0 14px; }
+  .case { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; margin: 0 0 14px; }
+  .case h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  .case p { margin: 0; }
+  .num { font-weight: 700; }
+  ul.skills { list-style: none; padding: 0; margin: 0; }
+  ul.skills li { padding: 6px 0; border-bottom: 1px solid var(--line); }
+  ul.skills b { display: inline-block; min-width: 110px; color: var(--muted); font-weight: 600; }
+  .work { margin: 0 0 12px; }
+  .work b { display: block; }
+  .work span { color: var(--muted); font-size: 0.92rem; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 0.9rem; }
+  @media (max-width: 520px) { h1 { font-size: 1.8rem; } ul.skills b { display: block; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Andrey Baryshev</h1>
+  <p class="role">Senior Software Engineer · AI agents, evaluations, Python</p>
+  <p class="meta">Phuket, Thailand (UTC+7) · remote ·
+    <a href="mailto:as.bar.smr@gmail.com">as.bar.smr@gmail.com</a> ·
+    <a href="https://www.linkedin.com/in/andrey-ai-agents/">LinkedIn</a></p>
+
+  <div class="buttons">
+    <a class="btn primary" href="Andrey_Baryshev_CV_AI_Agents.pdf">CV · AI agents (PDF)</a>
+    <a class="btn" href="Andrey_Baryshev_CV_FullStack.pdf">CV · Full-stack (PDF)</a>
+  </div>
+
+  <h2>About</h2>
+  <p>I build and run production AI agents over business data. At Rainforest I build Alice, the company's internal AI analyst:
+    it answers from PostgreSQL, Redshift and documents through governed tools, computes in a Python sandbox, and writes
+    scheduled reports that are checked before they are sent. It is used in Google Chat, a Next.js web app and Claude through MCP.</p>
+  <p>My focus is what makes an agent trustworthy: what it may see and call, where code beats a model, and evaluations that
+    decide when a capability is ready. Before agents, I spent five years on an Amazon seller analytics platform:
+    a Django and Celery backend with a versioned public API, its React web app, and the integrations and financial data behind it.</p>
+  <p>I work as an independent contractor and I'm open to full-time, part-time or project work.</p>
+
+  <h2>Selected work</h2>
+  <div class="case">
+    <h3>Reports the agent sends on its own</h3>
+    <p>A person approved every agent report, and errors still got through. I built a validator: code recomputes each
+      report's numbers from the warehouse, a small model answers a fixed checklist, and the verdict is computed in code.
+      It matched <span class="num">47 of 47</span> real cases, including reports a reviewer had approved with defects.
+      In its first week <span class="num">17 of 18</span> reports shipped with no human step.</p>
+  </div>
+  <div class="case">
+    <h3>Rules in code when prompts fail</h3>
+    <p>A wrong-year bug came back after a prompt fix that passed <span class="num">5 of 5</span> test runs. A code guard,
+      which trusts only what the user wrote and what tools returned, caught it in <span class="num">3 of 3</span> runs of
+      the production question. I measure where the prompt fails, then enforce that rule in code.</p>
+  </div>
+  <div class="case">
+    <h3>From fragile to reliable</h3>
+    <p>Long agent runs had no limits. I added timeouts on every outside call, caps on shared resources and a kernel per
+      session. Failed user runs went from <span class="num">5.5%</span> at the worst point to <span class="num">0 of 258</span>,
+      and slow answers (p90) from <span class="num">258 s to 104 s</span>.</p>
+  </div>
+  <div class="case">
+    <h3>Money that has to match</h3>
+    <p>I moved the seller analytics backend to Amazon's new Finances API by running it side by side with the old pipeline
+      and reconciling the money before cut-over. The reconciliation caught bugs that would have silently zeroed or dropped
+      real amounts. After the fixes, advertising and FBA fee totals matched to the cent. I also maintain the order-item linker that turns Amazon's
+      financial events into per-item revenue, fees, refunds, taxes and cost of goods.</p>
+  </div>
+
+  <h2>Experience</h2>
+  <div class="work"><b>Senior Software Engineer II · Rainforest</b><span>Jan 2026 – present · AI agents, evaluations, reliability</span></div>
+  <div class="work"><b>Full Stack Engineer · Rainforest</b><span>Apr 2023 – Dec 2025 · Django, Celery, React, Amazon integrations</span></div>
+  <div class="work"><b>Junior Full Stack Engineer · Rainforest</b><span>Jun 2021 – Mar 2023 · React front end, then backend</span></div>
+  <div class="work"><b>Frontend Developer · Seller Metrix</b><span>Aug 2020 – Jun 2021 · React, Redux</span></div>
+
+  <h2>Skills</h2>
+  <ul class="skills">
+    <li><b>AI agents</b> LangGraph, LangChain, MCP servers and OAuth connectors, Anthropic Claude, Google Gemini, human-in-the-loop</li>
+    <li><b>Evaluation</b> golden sets, live end-to-end suites, LLM-as-judge with code-computed verdicts, LangSmith tracing</li>
+    <li><b>Back end</b> Python, FastAPI, Django, Celery, REST APIs, third-party API integrations</li>
+    <li><b>Data</b> PostgreSQL, Redshift, Redis, Firestore</li>
+    <li><b>Front end</b> React, Next.js, TypeScript, Tailwind CSS</li>
+    <li><b>Infra</b> GCP, Terraform, Docker, CI/CD, monitoring and alerting</li>
+    <li><b>Daily tool</b> Claude Code, under repo rules, skills and review loops</li>
+  </ul>
+
+  <footer>Andrey Baryshev · <a href="https://github.com/AndreyBaryshev">GitHub</a> ·
+    <a href="https://www.linkedin.com/in/andrey-ai-agents/">LinkedIn</a></footer>
+</main>
+</body>
+</html>
